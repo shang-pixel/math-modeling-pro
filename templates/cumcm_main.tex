@@ -1,0 +1,169 @@
+% !TEX program = xelatex
+% CUMCM / Chinese Mathematical Modeling Competition Paper Template
+% Clean, airy, booktabs + amsmath + vector PDF/TikZ ready (strictly anonymous)
+\documentclass[a4paper,10.5pt]{ctexart}
+
+\usepackage[top=26mm,bottom=26mm,left=26mm,right=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+% Typography & spacing
+\setmainfont{Times New Roman}
+\linespread{1.32}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt}
+
+% Centered Arabic page numbers starting at 1 on Abstract page
+\pagestyle{plain}
+\pagenumbering{arabic}
+
+% Clean theorem / proposition environments (restrained academic style)
+\newtheoremstyle{cnplain}{6pt}{6pt}{\normalfont}{2em}{\heiti}{。}{0.5em}{}
+\theoremstyle{cnplain}
+\newtheorem{proposition}{命题}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+
+% Captions: table above, figure below
+\captionsetup[table]{font=small,labelfont=bf,skip=4pt}
+\captionsetup[figure]{font=small,labelfont=bf,skip=5pt}
+
+% Section heading formatting
+\ctexset{
+  section = {
+    format = \centering\heiti\zihao{3},
+    name = {,\quad},
+    number = \chinese{section},
+    beforeskip = 12pt,
+    afterskip = 6pt
+  },
+  subsection = {
+    format = \heiti\zihao{4},
+    beforeskip = 8pt,
+    afterskip = 4pt
+  }
+}
+
+% Compact code style for core appendix snippets
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{black!30},
+  numbers=left,
+  numberstyle=\tiny\color{black!50},
+  xleftmargin=2em
+}
+
+\begin{document}
+
+% ==================== Page 1: Dedicated Abstract Page ====================
+\begin{center}
+  {\heiti\zihao{2} 论文主标题（简洁准确，直指核心模型与问题）}
+\end{center}
+\vspace{4pt}
+\begin{center}
+  {\heiti\zihao{4} 摘\quad 要}
+\end{center}
+\vspace{4pt}
+
+% Write Abstract LAST using results/frozen_numbers.json (4-5 focused paragraphs, <= 1 page)
+本文针对……（简要界定问题目标、核心矛盾与总体框架，避免空洞宣传词）。
+
+针对问题一，……（给出具体模型、核心定理/算法及关键量化结果）。
+
+针对问题二，……（给出物理约束利用、解析/优化结果及验证指标）。
+
+针对问题三，……（给出调度/求解架构、收敛或覆盖依据及实测指标）。
+
+\vspace{8pt}
+\noindent{\heiti 关键词：}关键词一\quad 关键词二\quad 关键词三\quad 关键词四\quad 关键词五
+
+\clearpage
+
+% ==================== Main Body (Target 22-28 pages, <= 30) ====================
+\section{问题重述与分析}
+\subsection{问题背景与提出}
+% Concise restatement of physical/engineering context and exact sub-problems.
+
+\subsection{总体分析与技术路线}
+% Insert Figure 1: Overall Technical Roadmap (TikZ or vector PDF)
+\begin{figure}[H]
+  \centering
+  % \includegraphics[width=0.92\textwidth]{../figures/fig_roadmap.pdf}
+  \begin{tikzpicture}[
+    box/.style={rectangle, draw=black!65, fill=blue!5, rounded corners=2pt,
+                minimum width=3.4cm, minimum height=0.9cm, align=center, font=\small},
+    arr/.style={-{Stealth[length=2.2mm]}, thick, black!65}
+  ]
+    \node[box] (q1) {问题一：基础建模\\核心定理与判据};
+    \node[box, right=0.8cm of q1] (q2) {问题二：最优决策\\可行域与解析优化};
+    \node[box, right=0.8cm of q2] (q3) {问题三/四：联合调度\\覆盖证明与消融验证};
+    \draw[arr] (q1) -- (q2);
+    \draw[arr] (q2) -- (q3);
+  \end{tikzpicture}
+  \caption{总体建模思路与技术路线}
+  \label{fig:roadmap}
+\end{figure}
+
+\section{模型假设与符号说明}
+\subsection{模型假设}
+\begin{enumerate}[leftmargin=2.2em,itemsep=2pt]
+  \item \textbf{假设一：}说明假设内容及其物理或赛题依据。
+\end{enumerate}
+
+\subsection{符号说明}
+\begin{table}[H]
+  \centering
+  \caption{全文主要符号说明}
+  \label{tab:symbols}
+  \begin{tabular}{@{}clc@{}}
+    \toprule
+    符号 & 含义 & 单位 \\
+    \midrule
+    $x_i, y_i$ & 第 $i$ 个观测点坐标 & m \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{问题一模型建立与求解}
+% Derive equations cleanly with \begin{equation}...\label{eq:...}\end{equation}
+
+\section{问题二模型建立与求解}
+
+\section{问题三模型建立与求解}
+
+\section{模型评价、敏感性分析与推广}
+\subsection{模型优点与局限性}
+% Calibrate honestly: state what is proven vs. heuristic/unproven, plus boundary regimes.
+
+\subsection{模型推广}
+
+% ==================== Optional AI Disclosure (2026 CUMCM) ====================
+\section*{AI 工具使用声明}
+本参赛队在建模与论文准备过程中使用了 AI 辅助工具，主要用于辅助文献检索、代码调试与排版检查，所有核心模型推导、程序运行结果与论文定稿均经核验确认。
+
+% ==================== References (Every entry must be cited inline) ====================
+\begin{thebibliography}{99}
+  \bibitem{ref1} 作者. 文献题名[J]. 期刊名, 年份, 卷(期): 起止页码.
+\end{thebibliography}
+
+% ==================== Concise Appendix (Manifest + Core Algorithms) ====================
+\clearpage
+\appendix
+\section{支撑材料文件清单与核心算法说明}
+% Full multi-thousand-line code goes in 支撑材料.zip; keep PDF appendix concise unless full code listing is mandated.
+
+\end{document}

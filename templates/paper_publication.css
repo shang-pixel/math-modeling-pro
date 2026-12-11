@@ -1,0 +1,328 @@
+/* Publication-Grade Mathematical Modeling Paper Stylesheet (Tier 2: HTML + KaTeX -> Edge/Chrome PDF)
+ * Designed to mirror LaTeX ctexart + booktabs + amsmath visual aesthetics:
+ * - True three-line tables (ZERO grid boxes, ZERO vertical borders, nowrap guards on short label columns)
+ * - Clean unboxed equations compatible with KaTeX
+ * - Airy A4 margins (>= 26 mm) and centered Arabic pagination starting at 1 on Abstract page
+ */
+
+@page {
+  size: A4 portrait;
+  margin: 26mm 26mm 26mm 26mm;
+  @bottom-center {
+    content: counter(page);
+    font-family: "Times New Roman", serif;
+    font-size: 10pt;
+    color: #111827;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #111827;
+  font-family: "Times New Roman", "SimSun", "Songti SC", serif;
+  font-size: 10.5pt;
+  line-height: 1.58;
+  text-align: justify;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== Page 1: Dedicated Abstract Page ==================== */
+.abstract-page {
+  page-break-after: always;
+}
+
+.paper-title {
+  font-family: "SimHei", "Heiti SC", "Microsoft YaHei", sans-serif;
+  font-size: 17pt;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.38;
+  margin: 4pt 0 14pt 0;
+  color: #000000;
+}
+
+.abstract-heading {
+  font-family: "SimHei", "Heiti SC", sans-serif;
+  font-size: 13pt;
+  font-weight: 700;
+  text-align: center;
+  margin: 8pt 0 10pt 0;
+  letter-spacing: 4pt;
+}
+
+.abstract-page p {
+  text-indent: 2em;
+  margin: 0 0 7pt 0;
+  font-size: 10.5pt;
+  line-height: 1.56;
+}
+
+.keywords {
+  text-indent: 0 !important;
+  margin-top: 12pt !important;
+  font-size: 10.5pt;
+}
+
+.keywords strong {
+  font-family: "SimHei", "Heiti SC", sans-serif;
+}
+
+/* ==================== Section Headings (LaTeX ctexart rhythm) ==================== */
+h2 {
+  font-family: "SimHei", "Heiti SC", sans-serif;
+  font-size: 13.5pt;
+  font-weight: 700;
+  text-align: center;
+  margin: 16pt 0 8pt 0;
+  color: #000000;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-family: "SimHei", "Heiti SC", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 700;
+  margin: 11pt 0 5pt 0;
+  color: #111827;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "SimHei", "Heiti SC", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  margin: 8pt 0 4pt 0;
+  color: #111827;
+  page-break-after: avoid;
+}
+
+p {
+  text-indent: 2em;
+  margin: 0 0 6pt 0;
+}
+
+p.no-indent {
+  text-indent: 0;
+}
+
+sup, sub {
+  line-height: 0;
+  font-size: 0.74em;
+}
+
+ul, ol {
+  margin: 4pt 0 8pt 0;
+  padding-left: 22pt;
+}
+
+li {
+  margin-bottom: 3pt;
+}
+
+/* ==================== Equations (Clean LaTeX Style, NO Gray Web Boxes) ==================== */
+.eq-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8pt 0;
+  padding: 2pt 4pt;
+  background: transparent;
+  page-break-inside: avoid;
+}
+
+.eq-expr {
+  flex: 1;
+  text-align: center;
+  padding-right: 10pt;
+}
+
+.eq-num {
+  white-space: nowrap;
+  font-family: "Times New Roman", serif;
+  font-size: 10pt;
+  color: #111827;
+}
+
+/* KaTeX fine-tuning for print parity */
+.katex {
+  font-size: 1.02em;
+}
+
+/* ==================== Theorems / Propositions / Proofs ==================== */
+.prop-block {
+  margin: 8pt 0;
+  padding: 2pt 0 2pt 10pt;
+  border-left: 1.5pt solid #475569;
+  page-break-inside: avoid;
+}
+
+.prop-block p {
+  text-indent: 0;
+  margin: 0 0 4pt 0;
+}
+
+.prop-title {
+  font-family: "SimHei", "Heiti SC", sans-serif;
+  font-weight: 700;
+}
+
+.proof-block p:first-child::before {
+  content: "证明. ";
+  font-family: "SimHei", "Heiti SC", sans-serif;
+  font-weight: 700;
+}
+
+.proof-qed {
+  float: right;
+  font-family: "Times New Roman", serif;
+}
+
+/* ==================== Authentic Booktabs Three-Line Tables ==================== */
+.table-wrap {
+  margin: 9pt 0 11pt 0;
+  page-break-inside: avoid;
+}
+
+.table-wrap.allow-split {
+  page-break-inside: auto;
+}
+
+.table-caption {
+  font-family: "SimHei", "Heiti SC", sans-serif;
+  font-size: 9.8pt;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 4pt 0;
+  color: #000000;
+  page-break-after: avoid;
+}
+
+table.booktabs {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1.5pt solid #111827;
+  border-bottom: 1.5pt solid #111827;
+  margin: 0 auto;
+  font-size: 9pt;
+  line-height: 1.38;
+}
+
+table.booktabs thead {
+  display: table-header-group;
+}
+
+table.booktabs tr {
+  page-break-inside: avoid;
+}
+
+table.booktabs th {
+  border: none;
+  border-bottom: 0.75pt solid #111827;
+  background: transparent;
+  padding: 4.5pt 6pt;
+  font-family: "SimHei", "Heiti SC", sans-serif;
+  font-weight: 700;
+  text-align: center;
+  vertical-align: middle;
+  color: #000000;
+  white-space: nowrap;
+}
+
+table.booktabs td {
+  border: none;
+  padding: 3.5pt 6pt;
+  vertical-align: middle;
+}
+
+table.booktabs tbody tr.mid-rule td {
+  border-top: 0.5pt solid #94a3b8;
+}
+
+table.booktabs td.num {
+  text-align: right;
+  font-family: "Times New Roman", serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+table.booktabs td.ctr {
+  text-align: center;
+}
+
+table.booktabs td.nowrap,
+table.booktabs th.nowrap {
+  white-space: nowrap;
+}
+
+.table-note {
+  font-size: 8.5pt;
+  color: #374151;
+  margin-top: 3pt;
+  text-indent: 0;
+  line-height: 1.4;
+}
+
+/* ==================== Figures & Vector Diagrams ==================== */
+figure {
+  width: 100%;
+  margin: 9pt 0 11pt 0;
+  text-align: center;
+  page-break-inside: avoid;
+}
+
+figure img,
+figure svg {
+  max-width: 96%;
+  max-height: 135mm;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+figcaption {
+  font-family: "SimHei", "Heiti SC", sans-serif;
+  font-size: 9.2pt;
+  margin-top: 4pt;
+  color: #111827;
+  text-align: center;
+}
+
+/* ==================== References & Concise Appendix ==================== */
+.ref-list {
+  padding-left: 0;
+  list-style: none;
+  margin: 4pt 0 10pt 0;
+}
+
+.ref-list li {
+  text-indent: -2.2em;
+  padding-left: 2.2em;
+  margin-bottom: 3.5pt;
+  font-size: 9.5pt;
+  line-height: 1.45;
+}
+
+.appendix-section {
+  page-break-before: always;
+}
+
+pre.code-snippet {
+  background: #fafafa;
+  border: 0.5pt solid #cbd5e1;
+  padding: 6pt 8pt;
+  margin: 5pt 0 9pt 0;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 7.8pt;
+  line-height: 1.32;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
